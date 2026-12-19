@@ -5,7 +5,7 @@
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%20Alpine-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -40,7 +40,7 @@ graph TD
         Controller["Controller Layer (@RestController)"]
         Service["Service Layer (@Service)"]
         Repo["Repository Layer (Spring Data JPA)"]
-        Actuator["Spring Actuator & Swagger UI"]
+        Health["Health Controller (/api/health)"]
     end
 
     subgraph Database ["Persistence Layer (Port 5432)"]
@@ -78,11 +78,11 @@ gitpulse/
 │   ├── Dockerfile               # Multi-stage Node 20 + Nginx Alpine
 │   ├── nginx.conf               # Nginx reverse proxy (/api) & SPA fallback config
 │   ├── package.json             # NPM dependencies & scripts
-│   ├── vite.config.ts           # Vite configuration & dev proxy
+│   ├── vite.config.js           # Vite configuration & dev proxy
 │   └── src/
 │       ├── components/          # Reusable UI widgets
 │       ├── pages/               # Page views (Dashboard, Analytics, Repositories)
-│       ├── services/            # Dedicated API client (api.ts)
+│       ├── services/            # Dedicated API client (api.js)
 │       └── hooks/               # Custom React hooks
 ├── docker-compose.yml           # Multi-service orchestration (Postgres, Backend, Frontend)
 ├── dev.ps1                      # 1-Click Windows PowerShell concurrent dev runner
@@ -156,7 +156,7 @@ docker compose down
 | :--- | :--- | :--- |
 | **Frontend Web App** | [http://localhost:3000](http://localhost:3000) | React 18 interactive analytics dashboard |
 | **Backend API Root** | [http://localhost:8080/api](http://localhost:8080/api) | Spring Boot REST API base endpoint |
-| **Health Check (Actuator)**| [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health) | Application & database health status |
+| **Health Check** | [http://localhost:8080/api/health](http://localhost:8080/api/health) | Application & database health status |
 | **H2 Console (Dev Mode)** | [http://localhost:8080/h2-console](http://localhost:8080/h2-console) | In-browser H2 database explorer |
 
 ---
@@ -169,7 +169,7 @@ GitPulse follows strict principles for beginners and experienced engineers alike
 - **Constructor Injection:** Field `@Autowired` is prohibited to prevent circular dependencies and aid unit testing.
 - **Verbose Structured Logging:** Use `@Slf4j` with explicit `log.info()` and `log.error()`.
 - **Global Error Handling:** All exceptions are caught via `@ControllerAdvice`.
-- **API Decoupling:** In React, all network communication lives in `src/services/api.ts`.
+- **API Decoupling:** In React, all network communication lives in `src/services/api.js`.
 - **Seamless React Bounce:** The root CSS applies dark mode backgrounds to `html, body, #root` to eliminate white bounce flashes during native scrolling.
 
 For more details, see [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -179,15 +179,15 @@ For more details, see [CONTRIBUTING.md](CONTRIBUTING.md).
 ## 🧪 Continuous Integration & Testing
 
 Automated testing is configured in `.github/workflows/ci.yml` and executes on every push and pull request:
-- **Backend Tests:** Runs `mvn clean test` against a live PostgreSQL service container.
-- **Frontend Quality:** Runs `npm run lint` and `npm run build`.
+- **Backend Tests:** Runs `mvn clean test -B` (H2 test profile).
+- **Frontend Quality:** Runs `npm ci` and `npm run build`.
 - **Container Build Checks:** Verifies multi-stage Docker builds for both microservices.
 
 To run tests locally:
 ```bash
 # Backend tests
 cd backend-spring
-./mvnw clean test
+mvn clean test
 
 # Frontend build verification
 cd ../frontend

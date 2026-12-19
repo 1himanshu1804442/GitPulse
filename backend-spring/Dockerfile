@@ -44,8 +44,8 @@ EXPOSE 8080
 # Configure JVM optimizations for container environment
 ENV JAVA_OPTS="-XX:+UseG1GC -XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom"
 
-# Healthcheck to monitor backend status
+# Healthcheck to monitor backend status (HealthController exposes /api/health and /api/v1/health)
 HEALTHCHECK --interval=15s --timeout=5s --retries=3 --start-period=30s \
-  CMD wget -qO- http://localhost:8080/actuator/health || wget -qO- http://localhost:8080/api/health || exit 0
+  CMD wget -qO- http://localhost:8080/api/health || exit 1
 
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]

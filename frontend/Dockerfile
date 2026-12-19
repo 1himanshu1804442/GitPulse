@@ -13,7 +13,7 @@ WORKDIR /app
 
 # Cache package manifests first for faster docker build layers
 COPY package*.json ./
-RUN npm ci || npm install
+RUN npm ci
 
 # Copy source files and build production distribution
 COPY . .
