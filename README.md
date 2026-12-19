@@ -1,6 +1,6 @@
 # ⚡ GitPulse - Engineering Productivity & Telemetry Engine
 
-[![CI Pipeline](https://github.com/gitpulse/gitpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/gitpulse/gitpulse/actions/workflows/ci.yml)
+[![CI Pipeline](https://github.com/1himanshu1804442/GitPulse/actions/workflows/ci.yml/badge.svg)](https://github.com/1himanshu1804442/GitPulse/actions/workflows/ci.yml)
 [![Java 17](https://img.shields.io/badge/Java-17%20Temurin-ED8B00?logo=openjdk&logoColor=white)](https://adoptium.net/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16%20Alpine-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
@@ -172,7 +172,7 @@ GitPulse follows strict principles for beginners and experienced engineers alike
 - **API Decoupling:** In React, all network communication lives in `src/services/api.ts`.
 - **Seamless React Bounce:** The root CSS applies dark mode backgrounds to `html, body, #root` to eliminate white bounce flashes during native scrolling.
 
-For more details, see [CONTRIBUTING.md](file:///c:/Users/hy180/OneDrive/Desktop/passion%20project/gitpulse/CONTRIBUTING.md).
+For more details, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -198,4 +198,4 @@ npm run build
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](file:///c:/Users/hy180/OneDrive/Desktop/passion%20project/gitpulse/LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
